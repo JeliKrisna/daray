@@ -1,0 +1,150 @@
+/* Style untuk tampilan normal (non-print) */
+.surat-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Times New Roman', serif;
+    line-height: 1.6;
+}
+.header {
+    text-align: center;
+    margin-bottom: 10px; /* Mengurangi margin bottom agar lebih dekat dengan garis */
+}
+.title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 0; /* Menghilangkan jarak antar judul */
+    line-height: 1; /* Mengatur line height menjadi 1 */
+    padding: 0;
+}
+.content {
+    margin-bottom: 30px;
+}
+.signature {
+    margin-top: 50px;
+    text-align: right;
+}
+.logo-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px; /* Mengurangi jarak setelah logo */
+}
+.logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+.header-text {
+    flex: 1;
+    text-align: center;
+}
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: none;
+}
+
+/* Style untuk media print */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        padding: 0 !important;
+        margin: 0 !important;
+        background-color: white !important;
+    }
+    .surat-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px 15px !important; /* Mengurangi padding saat print */
+        font-family: 'Times New Roman', serif;
+        line-height: 1.5; /* Mengurangi line height saat print */
+        background-color: white !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    .header {
+        text-align: center;
+        margin-bottom: 5px !important; /* Mengurangi margin header untuk lebih dekat dengan garis */
+    }
+    .title {
+        font-size: 16px; /* Sedikit mengurangi ukuran font saat print */
+        font-weight: bold;
+        margin-bottom: 0 !important; /* Menghilangkan jarak antar judul */
+        line-height: 1 !important; /* Line height menjadi 1 */
+        padding: 0 !important;
+    }
+    .content {
+        margin-bottom: 25px !important;
+    }
+    .signature {
+        margin-top: 40px !important; /* Mengurangi margin atas tanda tangan */
+        text-align: right;
+    }
+    .logo-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2px !important; /* Mengurangi jarak setelah logo */
+    }
+    .logo {
+        width: 70px !important; /* Sedikit mengurangi ukuran logo */
+        height: 70px !important;
+        object-fit: contain;
+        background-color: white !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .header-text {
+        flex: 1;
+        text-align: center;
+        padding: 0 !important;
+    }
+    /* Menghilangkan semua background gradasi dan shadow saat print */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    img {
+        background-color: white !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    /* Mengatur margin untuk tabel */
+    table {
+        margin-bottom: 15px !important;
+    }
+    /* Mengatur jarak paragraf */
+    p {
+        margin-bottom: 8px !important;
+    }
+    
+    /* Mengatur garis pemisah kop surat menjadi seperti garis surat pada umumnya */
+    .kop-surat {
+        margin: 3px 0 8px 0 !important; /* Mengatur margin atas dan bawah garis */
+        border: none !important;
+        height: 2px !important;
+        background-color: black !important;
+        position: relative !important;
+    }
+    
+    /* Membuat garis ganda untuk kop surat */
+    .kop-surat:after {
+        content: "" !important;
+        position: absolute !important;
+        bottom: -5px !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 2px !important;
+        background-color: black !important;
+    }
+}
